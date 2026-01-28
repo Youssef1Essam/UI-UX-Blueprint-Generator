@@ -1,0 +1,62 @@
+{
+  "name": "@msdms/ui-blueprint-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Generate UI/UX blueprint JSON from any public website using Playwright.",
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "dist/src/cli.js",
+  "bin": {
+    "ui-blueprint": "dist/src/cli.js",
+    "ui-blueprint-engine": "dist/src/cli.js",
+    "ui-blueprint-web": "dist/web/server.js"
+  },
+  "files": [
+    "dist/**",
+    "web/public/**",
+    "README.md",
+    "LICENSE",
+    "SCOPE_LOCK.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "prestart": "npm run build",
+    "start": "node dist/src/cli.js",
+    "build": "node ./node_modules/typescript/bin/tsc -p .",
+    "lint": "echo \"No linter configured\"",
+    "pregenerate": "npm run build",
+    "generate": "node dist/scripts/bundle.js",
+    "pregenerate:json": "npm run build",
+    "generate:json": "node dist/src/cli.js",
+    "prebundle": "npm run build",
+    "bundle": "node dist/scripts/bundle.js",
+    "preweb": "npm run build",
+    "web": "node dist/web/server.js",
+    "playwright:install": "node ./node_modules/playwright/cli.js install",
+    "playwright:install:chromium": "node ./node_modules/playwright/cli.js install chromium",
+    "pretest:fixtures": "npm run build",
+    "test:fixtures": "node dist/scripts/test-fixtures.js",
+    "predemo": "npm run build",
+    "demo": "node dist/scripts/demo.js",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@fastify/static": "^7.0.1",
+    "archiver": "^7.0.1",
+    "commander": "^12.1.0",
+    "fastify": "^4.26.2",
+    "playwright": "^1.44.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.17",
+    "@types/archiver": "^6.0.3",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

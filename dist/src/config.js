@@ -1,0 +1,14 @@
+export const DESKTOP_VIEWPORT = {
+    id: 'desktop',
+    width: 1440,
+    height: 900,
+};
+export const MOBILE_VIEWPORT = {
+    id: 'mobile',
+    width: 390,
+    height: 844,
+};
+export const VIEWPORTS = [DESKTOP_VIEWPORT, MOBILE_VIEWPORT];
+export const DEFAULT_TIMEOUT_MS = 30000;
+export const FONT_LOAD_WAIT_MS = 1500;
+export const ANIMATION_SETTLE_MS = 1200;

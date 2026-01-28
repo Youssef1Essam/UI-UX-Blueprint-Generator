@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Blueprint Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="https://unpkg.com/@motionone/dom/dist/motion-one.umd.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero" data-animate="fade">
+        <div class="topbar">
+          <div class="brand">
+            <span class="brand-mark">UI</span>
+            <span class="brand-text">Blueprint Engine</span>
+          </div>
+        </div>
+        <div class="hero-content">
+          <h1>Generate a UI blueprint from any public site.</h1>
+          <p class="lede">
+            Paste a URL, toggle hover/scroll capture, and export a deterministic JSON blueprint powered by the CLI engine.
+          </p>
+        </div>
+      </header>
+
+      <section class="card" data-animate="slide-up">
+        <div class="card-header">
+          <div>
+            <p class="label">Target URL</p>
+            <h3>Enter a public website</h3>
+          </div>
+          <div id="statusBadge" class="status">
+            <span class="dot"></span>
+            <span id="statusText">Idle</span>
+          </div>
+        </div>
+        <div class="input-row">
+          <input
+            id="urlInput"
+            type="url"
+            placeholder="https://example.com"
+            aria-label="Website URL"
+          />
+          <button id="generateBtn" class="primary">
+            <span id="generateLabel">Generate</span>
+            <span id="generateSpinner" class="spinner" style="display: none;"></span>
+          </button>
+        </div>
+        <div class="options">
+          <label>
+            <input id="captureHover" type="checkbox" checked />
+            Capture hover & focus states
+          </label>
+          <label>
+            <input id="captureScroll" type="checkbox" checked />
+            Capture scroll effects
+          </label>
+        </div>
+        <p id="errorMsg" class="error" style="display: none;"></p>
+      </section>
+
+      <section id="results" class="card results" data-animate="slide-up" style="display: none;">
+        <div class="card-header">
+          <div>
+            <p class="label">Result</p>
+            <h3>Capture summary</h3>
+          </div>
+          <button id="downloadBtn" class="ghost" disabled>Download bundle</button>
+        </div>
+        <div class="grid">
+          <div class="stat">
+            <p class="label">Elements</p>
+            <h2 id="statElements">-</h2>
+            <p class="muted">Total nodes captured across viewports</p>
+          </div>
+          <div class="stat">
+            <p class="label">Components</p>
+            <h2 id="statComponents">-</h2>
+            <p class="muted">Unique component signatures</p>
+          </div>
+          <div class="stat">
+            <p class="label">Hover states</p>
+            <h2 id="statHover">-</h2>
+            <p class="muted">Interactive elements with hover/focus/active</p>
+          </div>
+          <div class="stat">
+            <p class="label">Scroll effects</p>
+            <h2 id="statScroll">-</h2>
+            <p class="muted">Elements with scroll-triggered changes</p>
+          </div>
+        </div>
+        <div class="pillbar">
+          <span id="pillViewports" class="pill"></span>
+          <span id="pillUrl" class="pill"></span>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
